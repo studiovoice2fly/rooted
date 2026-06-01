@@ -1,0 +1,333 @@
+/* rooted — calm, warm, accessible homeschool planner */
+
+:root {
+  --bg: #f8f1e9;
+  --bg-alt: #f0e6db;
+  --card: #ffffff;
+  --text: #3f2e1e;
+  --text-muted: #6b5c4f;
+  --sage: #5c6f5e;
+  --sage-light: #7a8f7d;
+  --terracotta: #c17f59;
+  --terracotta-light: #d99a78;
+  --cream: #f8f1e9;
+  --border: #d9c9b8;
+  --success: #5c7a5e;
+  --warning: #b88c5e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+}
+
+/* Calm, readable typography */
+h1, h2, h3 {
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+/* Cards & surfaces */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(63, 46, 30, 0.06);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 4px 12px rgba(63, 46, 30, 0.08);
+}
+
+.card-header {
+  padding: 1rem 1.25rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border: 1px solid transparent;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--sage);
+  color: white;
+  border-color: var(--sage);
+}
+
+.btn-primary:hover {
+  background: var(--sage-light);
+  transform: translateY(-1px);
+}
+
+.btn-accent {
+  background: var(--terracotta);
+  color: white;
+  border-color: var(--terracotta);
+}
+
+.btn-accent:hover {
+  background: var(--terracotta-light);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn-ghost:hover {
+  background: var(--bg-alt);
+}
+
+.btn-sm {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+.btn-icon {
+  padding: 0.35rem;
+  border-radius: 9999px;
+}
+
+/* Form elements */
+input, textarea, select {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.95rem;
+  color: var(--text);
+  width: 100%;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--sage);
+  box-shadow: 0 0 0 3px rgba(92, 111, 94, 0.12);
+}
+
+label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+  display: block;
+}
+
+/* Tabs / Navigation */
+.nav-tab {
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  color: var(--text-muted);
+}
+
+.nav-tab.active {
+  background: var(--sage);
+  color: white;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.nav-tab:hover:not(.active) {
+  background: var(--bg-alt);
+  color: var(--text);
+}
+
+/* Weekly planner grid */
+.planner-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.75rem;
+}
+
+.day-column {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  min-height: 220px;
+  padding: 0.75rem;
+}
+
+.day-header {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--sage);
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 2px solid var(--border);
+}
+
+.plan-item {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.5rem 0.6rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
+.plan-item .remove {
+  margin-left: auto;
+  opacity: 0.5;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.plan-item:hover .remove {
+  opacity: 1;
+}
+
+/* Skills / Tracker */
+.skill-card {
+  padding: 1rem;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  transition: transform 0.1s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-2px);
+}
+
+.skill-progress {
+  height: 6px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 0.5rem 0;
+}
+
+.skill-progress-bar {
+  height: 100%;
+  background: linear-gradient(to right, var(--sage), var(--sage-light));
+  transition: width 0.3s ease;
+}
+
+/* Log entries */
+.log-entry {
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--sage);
+  background: var(--card);
+  border-radius: 0 12px 12px 0;
+  margin-bottom: 0.5rem;
+}
+
+/* Modals */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(63, 46, 30, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+.modal-content {
+  background: var(--card);
+  border-radius: 20px;
+  max-width: 520px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  body {
+    background: white;
+    color: black;
+  }
+  
+  .card {
+    box-shadow: none;
+    border: 1px solid #ccc;
+    break-inside: avoid;
+  }
+  
+  .planner-grid {
+    grid-template-columns: repeat(7, 1fr);
+  }
+}
+
+/* Utility */
+.empty-state {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--text-muted);
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--bg-alt);
+  color: var(--text-muted);
+}
+
+.rating {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.rating-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--border);
+}
+
+.rating-dot.filled {
+  background: var(--terracotta);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .planner-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
